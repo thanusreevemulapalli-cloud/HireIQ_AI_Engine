@@ -1,0 +1,346 @@
+{
+    "success": true,
+    "status": "completed",
+    "approval_status": "pending_approval",
+    "total_questions": 8,
+    "expected_questions": 8,
+    "ai_question_count": 5,
+    "manual_question_count": 3,
+    "difficulty_distribution": {
+        "easy": 2,
+        "medium": 4,
+        "hard": 2
+    },
+    "estimated_duration_minutes": 32,
+    "language": "en",
+    "generation_mode": "hybrid",
+    "questions": [
+        {
+            "question": "Explain Python decorators.",
+            "domain": "Python",
+            "difficulty": "medium",
+            "category": "technical",
+            "source": "recruiter_domain",
+            "mandatory": true,
+            "target_skills": [],
+            "reference_answer": "A Python decorator is a feature that allows modifying or extending the behavior of a function or class without permanently altering its source code. Because functions in Python are first-class objects, they can be passed as arguments, returned from other functions, and assigned to variables.\n\nA decorator is a higher-order function that takes a function as an argument, defines a nested wrapper function to execute additional logic (such as logging, caching, or access control), and returns that wrapper. The `@decorator_name` syntax is syntactic sugar for applying `func = decorator(func)`. Best practices include using `functools.wraps` on the wrapper function to preserve original function metadata like names and docstrings.",
+            "expected_keywords": [
+                "first-class functions",
+                "higher-order function",
+                "wrapper function",
+                "syntactic sugar",
+                "@ syntax",
+                "functools.wraps",
+                "closure"
+            ],
+            "evaluation_criteria": [
+                "Explains that functions are first-class objects passed into higher-order functions.",
+                "Describes how wrapper functions add behavior before/after executing the target function.",
+                "Mentions `@` syntactic sugar and common practical use cases (e.g., logging, timing, authentication).",
+                "Notes the use of `functools.wraps` to preserve function metadata."
+            ],
+            "follow_up_questions": [],
+            "estimated_time_minutes": 4
+        },
+        {
+            "question": "What is overfitting in machine learning?",
+            "domain": "Machine Learning",
+            "difficulty": "easy",
+            "category": "technical",
+            "source": "recruiter_domain",
+            "mandatory": true,
+            "target_skills": [],
+            "reference_answer": "Overfitting occurs when a machine learning model learns the training data too well, capturing noise, outliers, and random fluctuations alongside the underlying patterns. Consequently, the model achieves high accuracy on the training set but fails to generalize to new, unseen data, leading to poor test performance. It typically happens when a model is overly complex relative to the amount and diversity of the training data. Common ways to prevent overfitting include using regularization techniques, simplifying the model architecture, employing cross-validation, gathering more training data, or using early stopping.",
+            "expected_keywords": [
+                "generalization",
+                "unseen data",
+                "noise",
+                "high variance",
+                "training data",
+                "regularization",
+                "model complexity"
+            ],
+            "evaluation_criteria": [
+                "Clearly defines overfitting as learning noise or memorizing training data instead of general patterns.",
+                "Highlights the consequence: high performance on training data but poor performance/generalization on unseen test data.",
+                "Mentions at least one cause (e.g., model complexity) or mitigation technique (e.g., regularization, cross-validation, early stopping)."
+            ],
+            "follow_up_questions": [],
+            "estimated_time_minutes": 2
+        },
+        {
+            "question": "Describe your most challenging machine learning project.",
+            "domain": null,
+            "difficulty": "medium",
+            "category": "personalised",
+            "source": "recruiter_personalised",
+            "mandatory": true,
+            "target_skills": [],
+            "reference_answer": "An effective response should follow the STAR (Situation, Task, Action, Result) framework:\n\n1. Situation & Context: Introduce the machine learning project, the business goal, and key constraints (e.g., extreme class imbalance, real-time latency limits, noisy or missing data).\n2. Technical Challenges: Explain what made the project particularly difficult, such as model drift, high dimensionality, computational bottlenecks, or aligning offline metrics with business KPIs.\n3. Actions Taken: Detail your personal contribution, including feature engineering, algorithm selection, hyperparameter tuning, validation strategy, and MLOps/deployment decisions.\n4. Results & Business Impact: Share measurable outcomes, such as improvements in key metrics (e.g., F1-score, AUC, latency reduction) and business value delivered, along with lessons learned.",
+            "expected_keywords": [
+                "STAR framework",
+                "problem statement",
+                "data preprocessing",
+                "feature engineering",
+                "model selection",
+                "validation strategy",
+                "deployment / latency",
+                "quantifiable impact"
+            ],
+            "evaluation_criteria": [
+                "Uses a structured methodology (e.g., STAR technique) to articulate a complex technical project.",
+                "Clearly identifies specific technical and business challenges encountered during the project lifecycle.",
+                "Explains individual technical choices, trade-offs, and methodologies applied to overcome obstacles.",
+                "Measures project success using concrete technical metrics and business outcomes."
+            ],
+            "follow_up_questions": [],
+            "estimated_time_minutes": 4
+        },
+        {
+            "question": "In Python, how would you safely read a CSV file using pandas, ensuring that any I/O errors are caught and logged, and that the function returns an empty DataFrame if the file is missing or unreadable?",
+            "domain": "Python",
+            "difficulty": "easy",
+            "category": "technical",
+            "source": "ai",
+            "mandatory": false,
+            "target_skills": [
+                "Python",
+                "Exception Handling",
+                "Pandas"
+            ],
+            "reference_answer": "A typical solution would wrap the call to `pd.read_csv()` in a `try/except` block, catching `FileNotFoundError` (and optionally `pd.errors.EmptyDataError`). Inside the `except` clause you would log the error (e.g., using the `logging` module) and then return `pd.DataFrame()` to represent an empty table. The `try` block would return the DataFrame read from the file. Example:\n\n```python\nimport pandas as pd\nimport logging\n\ndef read_csv_safe(path):\n    try:\n        return pd.read_csv(path)\n    except (FileNotFoundError, pd.errors.EmptyDataError) as e:\n        logging.error(f\"Failed to read {path}: {e}\")\n        return pd.DataFrame()\n```\n\nThis approach ensures that the function never propagates an exception and always returns a DataFrame object.",
+            "expected_keywords": [
+                "try",
+                "except",
+                "FileNotFoundError",
+                "pd.read_csv",
+                "DataFrame",
+                "empty DataFrame",
+                "logging",
+                "return"
+            ],
+            "evaluation_criteria": [
+                "Correct use of try/except",
+                "Catches FileNotFoundError (and optionally EmptyDataError)",
+                "Logs the error",
+                "Returns an empty DataFrame on failure",
+                "Uses pandas to read CSV"
+            ],
+            "follow_up_questions": [],
+            "estimated_time_minutes": 2
+        },
+        {
+            "question": "In a high-throughput Python machine learning inference pipeline, unexpected runtime anomalies—such as feature shape mismatches, missing input fields, or memory overhead—can crash long-running batch jobs. How would you design a custom Python context manager or class-based wrapper to isolate batch processing tasks, capture and classify domain-specific exceptions without interrupting the main pipeline execution, and enforce explicit resource cleanup (e.g., system/GPU memory management) upon failure?",
+            "domain": "Python",
+            "difficulty": "hard",
+            "category": "problem_solving",
+            "source": "ai",
+            "mandatory": false,
+            "target_skills": [
+                "Python",
+                "Exception Handling",
+                "Machine Learning"
+            ],
+            "reference_answer": "To build a resilient inference pipeline, you can define a custom Python context manager (using `contextlib.contextmanager` or implementing `__enter__` and `__exit__`) or a decorator.\n\n1. Custom Exception Hierarchy: Define custom exception classes inheriting from `Exception` (e.g., `InferenceValidationError`, `ResourceExhaustionError`) to distinguish transient data issues from systemic runtime errors.\n2. Context Manager Implementation: In the `__enter__` method, set up state tracking and resources. In `__exit__`, inspect the exception parameters (`exc_type`, `exc_val`, `exc_tb`). If a known manageable exception occurs, log structured diagnostic details, append failure metadata to an error queue/log, and return `True` to suppress the exception and allow the batch loop to continue processing subsequent items.\n3. Explicit Resource Cleanup: Place cleanup logic within a `finally` block or inside `__exit__`. For Python memory management, invoke `gc.collect()`, explicitly `del` large transient data arrays/tensors, or call framework-specific cache clear routines (e.g., `torch.cuda.empty_cache()` if using GPU memory).\n4. Fault-Isolated Architecture: Use partial result aggregators so valid inputs within the batch yield successful outputs while invalid records are routed to a dead-letter queue.",
+            "expected_keywords": [
+                "context manager",
+                "__enter__",
+                "__exit__",
+                "custom exceptions",
+                "resource cleanup",
+                "gc.collect()",
+                "suppress exception",
+                "try-except-finally",
+                "dead-letter queue"
+            ],
+            "evaluation_criteria": [
+                "Demonstrates deep understanding of Python context managers (__enter__ and __exit__) and exception suppression mechanism (returning True from __exit__).",
+                "Explains custom exception inheritance and proper exception categorization for production ML workflows.",
+                "Addresses memory management and explicit resource cleanup techniques in Python (e.g., garbage collection, object deletion).",
+                "Articulates a clear strategy for logging and isolating failures without halting batch execution."
+            ],
+            "follow_up_questions": [],
+            "estimated_time_minutes": 6
+        },
+        {
+            "question": "You have a dataset with missing numerical values and categorical features. Describe how you would construct a preprocessing pipeline in Python using pandas and scikit-learn to handle missing data, encode categorical variables, and scale numerical features, ensuring that the pipeline can be applied consistently to both training and new inference data. Include how you would handle unseen categories during inference.",
+            "domain": "Machine Learning",
+            "difficulty": "medium",
+            "category": "technical",
+            "source": "ai",
+            "mandatory": false,
+            "target_skills": [
+                "Python",
+                "Machine Learning",
+                "Data Preprocessing"
+            ],
+            "reference_answer": "A typical solution would involve creating a ColumnTransformer that splits the features into numeric and categorical subsets. For numeric columns, use SimpleImputer(strategy='median') followed by a scaler such as StandardScaler or MinMaxScaler. For categorical columns, use SimpleImputer(strategy='most_frequent') and then OneHotEncoder(handle_unknown='ignore') so that unseen categories during inference do not raise errors. Wrap the ColumnTransformer in a Pipeline and fit it on the training data. Persist the fitted pipeline (e.g., with joblib) and use it to transform any new data, guaranteeing the same preprocessing steps and handling of unseen categories.",
+            "expected_keywords": [
+                "ColumnTransformer",
+                "SimpleImputer",
+                "median",
+                "most_frequent",
+                "StandardScaler",
+                "MinMaxScaler",
+                "OneHotEncoder",
+                "handle_unknown='ignore'",
+                "Pipeline",
+                "joblib",
+                "persist",
+                "training data",
+                "inference data"
+            ],
+            "evaluation_criteria": [
+                "Demonstrates understanding of separating numeric and categorical preprocessing",
+                "Uses appropriate imputers for missing values",
+                "Applies scaling to numeric features",
+                "Encodes categorical features with OneHotEncoder and handles unseen categories",
+                "Wraps steps in a Pipeline",
+                "Shows how to fit on training data and reuse for inference",
+                "Mentions persistence of the pipeline"
+            ],
+            "follow_up_questions": [],
+            "estimated_time_minutes": 4
+        },
+        {
+            "question": "Suppose you trained a binary classification model on an imbalanced dataset. Explain which evaluation metrics you would use to assess its performance and why, and describe how you would set up cross-validation to get reliable estimates of these metrics.",
+            "domain": "Machine Learning",
+            "difficulty": "medium",
+            "category": "technical",
+            "source": "ai",
+            "mandatory": false,
+            "target_skills": [
+                "Python",
+                "Machine Learning",
+                "Model Evaluation",
+                "Supervised Learning"
+            ],
+            "reference_answer": "On an imbalanced dataset, accuracy is misleading. I would compute precision, recall, and the F1‑score to balance false positives and false negatives. I would also report the ROC‑AUC and PR‑AUC to evaluate ranking performance. For reliable estimates, I would use StratifiedKFold cross‑validation to preserve class proportions in each fold. Optionally, I would perform a repeated stratified split to reduce variance, and I would aggregate the metrics across folds to present mean and standard deviation.",
+            "expected_keywords": [
+                "accuracy",
+                "precision",
+                "recall",
+                "F1",
+                "ROC‑AUC",
+                "PR‑AUC",
+                "StratifiedKFold",
+                "cross‑validation",
+                "class proportions",
+                "mean",
+                "standard deviation",
+                "imbalanced data"
+            ],
+            "evaluation_criteria": [
+                "Identifies that accuracy is insufficient for imbalance",
+                "Selects appropriate metrics (precision, recall, F1, ROC‑AUC, PR‑AUC)",
+                "Explains why each metric matters",
+                "Describes stratified cross‑validation to maintain class balance",
+                "Mentions aggregation of metrics across folds",
+                "Shows awareness of variance reduction techniques"
+            ],
+            "follow_up_questions": [],
+            "estimated_time_minutes": 4
+        },
+        {
+            "question": "When building supervised machine learning models on event-driven transactional data stored in SQL, temporal data leakage during feature engineering can drastically skew model performance evaluations. How would you design a point-in-time (PIT) correct feature extraction pipeline using SQL and Python to prevent future information leakage across temporal train/validation/test splits? Additionally, describe how you would continuously monitor for covariate shift and concept drift once the model is deployed in production.",
+            "domain": "Machine Learning",
+            "difficulty": "hard",
+            "category": "problem_solving",
+            "source": "ai",
+            "mandatory": false,
+            "target_skills": [
+                "Machine Learning",
+                "SQL",
+                "Python",
+                "Supervised Learning",
+                "Model Evaluation"
+            ],
+            "reference_answer": "To prevent temporal data leakage:\n1. Point-In-Time (PIT) Correctness in SQL: Features must be computed using window functions and conditional aggregations strictly bounded by the observation timestamp (t_obs), ensuring no aggregation looks ahead past t_obs (e.g., using `WHERE transaction_time < observation_time`).\n2. Temporal Splitting: Data must be split chronologically (e.g., Train: Months 1-6, Validation: Month 7, Test: Month 8) rather than randomly, maintaining the temporal sequence of features.\n3. Production Monitoring:\n   - Covariate Shift (Feature Drift): Track population stability index (PSI), Wasserstein distance, or Kolmogorov-Smirnov (KS) tests comparing production feature distributions against baseline training distributions.\n   - Concept Drift (Label Drift): Track true model performance metrics (e.g., PR-AUC, F1-score) over rolling time windows as ground truth labels arrive, or track prediction distribution shifts (e.g., baseline probability distributions) as an early proxy.\n4. Retraining Triggers: Re-train automatically when PSI breaches thresholds (e.g., PSI > 0.25) or when rolling evaluation metrics drop below pre-defined SLAs.",
+            "expected_keywords": [
+                "Point-in-Time",
+                "Temporal Leakage",
+                "Time-based Splitting",
+                "Population Stability Index",
+                "Covariate Shift",
+                "Concept Drift",
+                "Window Functions",
+                "KS Test"
+            ],
+            "evaluation_criteria": [
+                "Demonstrates deep understanding of temporal data leakage and point-in-time feature engineering in SQL.",
+                "Explains clear strategies for chronological train/validation/test splitting.",
+                "Articulates statistical methods (e.g., PSI, KS test) to detect feature drift and concept drift in production.",
+                "Provides actionable retraining policies based on production monitoring signals."
+            ],
+            "follow_up_questions": [],
+            "estimated_time_minutes": 6
+        }
+    ],
+    "duplicate_analysis": {
+        "initial_summary": {
+            "exact_duplicate_count": 0,
+            "potential_duplicate_count": 0,
+            "high_overlap_count": 0
+        },
+        "final_report": {
+            "success": true,
+            "status": "completed",
+            "total_questions": 8,
+            "total_comparisons": 28,
+            "semantic_analysis_available": true,
+            "exact_duplicate_count": 0,
+            "potential_duplicate_count": 0,
+            "high_overlap_count": 0,
+            "related_count": 0,
+            "regeneration_required": false,
+            "regeneration_indices": [],
+            "review_required": false,
+            "matches": [],
+            "thresholds": {
+                "duplicate": 0.95,
+                "overlap": 0.85,
+                "related": 0.75
+            },
+            "processing_time_ms": 10158.16,
+            "warnings": []
+        }
+    },
+    "regeneration": {
+        "enabled": true,
+        "attempted_operations": 0,
+        "successful_regenerations": 0,
+        "history": []
+    },
+    "reference_answers": {
+        "initial_coverage": {
+            "total_questions": 8,
+            "questions_with_reference_answers": 5,
+            "questions_without_reference_answers": 3,
+            "coverage_percentage": 62.5
+        },
+        "final_coverage": {
+            "total_questions": 8,
+            "questions_with_reference_answers": 8,
+            "questions_without_reference_answers": 0,
+            "coverage_percentage": 100.0
+        }
+    },
+    "semantic_review_required": false,
+    "reference_review_required": false,
+    "recruiter_approval_required": true,
+    "providers_used": [
+        "gemini",
+        "groq"
+    ],
+    "generation_and_regeneration_tokens": 11773,
+    "stage_timings": {
+        "question_generation_ms": 51039.47,
+        "initial_duplicate_detection_ms": 10158.66,
+        "duplicate_regeneration_ms": 0.0,
+        "reference_enrichment_ms": 20899.8,
+        "final_validation_ms": 0.09
+    },
+    "processing_time_ms": 82099.87,
+    "warnings": [],
+    "errors": []
+}

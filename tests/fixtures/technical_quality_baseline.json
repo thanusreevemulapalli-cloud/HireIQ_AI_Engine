@@ -1,0 +1,113 @@
+{
+    "success": true,
+    "status": "review_required",
+    "validation_type": "llm_quality_assessment",
+    "llm_assessment_completed": true,
+    "technical_accuracy_verified": false,
+    "total_questions": 2,
+    "assessed_questions": 2,
+    "unassessed_questions": 0,
+    "passed_questions": 1,
+    "flagged_questions": 1,
+    "overall_quality_score": 83.75,
+    "scores_calibrated": false,
+    "review_required": true,
+    "flagged_indices": [
+        1
+    ],
+    "failed_indices": [],
+    "regeneration_indices": [
+        1
+    ],
+    "attempted_batches": 1,
+    "successful_batches": 1,
+    "providers_used": [
+        "gemini"
+    ],
+    "models_used": [
+        "gemini-3.6-flash"
+    ],
+    "reported_total_tokens": 6036,
+    "quality_weights": {
+        "relevance": 20,
+        "technical_accuracy": 25,
+        "difficulty_alignment": 15,
+        "domain_alignment": 10,
+        "clarity": 15,
+        "time_feasibility": 10,
+        "fairness": 5
+    },
+    "question_results": [
+        {
+            "question_index": 0,
+            "question": "Explain what a Python dictionary is and demonstrate how to add, retrieve, and delete an item.",
+            "domain": "Python",
+            "source": "ai",
+            "protected": false,
+            "status": "assessment_passed",
+            "quality_score": 97.0,
+            "scores": {
+                "relevance": 95,
+                "technical_accuracy": 95,
+                "difficulty_alignment": 95,
+                "domain_alignment": 100,
+                "clarity": 100,
+                "time_feasibility": 100,
+                "fairness": 100
+            },
+            "confidence": "high",
+            "technical_verdict": "appears_correct",
+            "technical_accuracy_verified": false,
+            "review_required": false,
+            "regeneration_candidate": false,
+            "issues": [],
+            "suggested_question": null,
+            "suggested_reference_answer": null,
+            "summary": "This is a well-structured, clear, easy-level question that effectively tests basic Python data structure knowledge and syntax within the allocated time."
+        },
+        {
+            "question_index": 1,
+            "question": "You are given a Python script that loads a CSV dataset, preprocesses it using pandas, trains a scikit‑learn RandomForestClassifier, and saves the model with joblib. The script runs but the model accuracy on a held‑out test set is unexpectedly low (below 50%). Identify at least three potential issues in the code that could lead to this low performance, explain why they would affect the accuracy, and propose concrete fixes or improvements. Include a short code snippet that demonstrates your corrected approach.",
+            "domain": "Python",
+            "source": "ai",
+            "protected": false,
+            "status": "correction_required",
+            "quality_score": 70.5,
+            "scores": {
+                "relevance": 85,
+                "technical_accuracy": 75,
+                "difficulty_alignment": 70,
+                "domain_alignment": 90,
+                "clarity": 55,
+                "time_feasibility": 40,
+                "fairness": 60
+            },
+            "confidence": "high",
+            "technical_verdict": "partially_correct",
+            "technical_accuracy_verified": false,
+            "review_required": true,
+            "regeneration_candidate": true,
+            "issues": [
+                {
+                    "dimension": "clarity",
+                    "severity": "high",
+                    "description": "The question states 'You are given a Python script...', but no code sample or script is actually provided in the prompt for the candidate to analyze.",
+                    "recommendation": "Include the specific buggy Python code snippet directly in the prompt so the candidate has clear context to debug."
+                },
+                {
+                    "dimension": "time_feasibility",
+                    "severity": "high",
+                    "description": "The estimated time of 4 minutes is unrealistic for analyzing a scenario, explaining three separate technical issues, and writing a full end-to-end Python script using scikit-learn pipelines and imblearn.",
+                    "recommendation": "Increase the allocated time to 10-12 minutes or shorten the output requirements by asking for brief explanations rather than a full code implementation."
+                }
+            ],
+            "suggested_question": "Below is a Python script that trains a Random Forest model on a CSV dataset, but test set performance is unexpectedly low:\n\n```python\nimport pandas as pd\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\n\ndata = pd.read_csv('data.csv')\nX = data.drop('target', axis=1)\ny = data['target']\n\n# Preprocess whole dataset\nscaler = StandardScaler()\nX_scaled = scaler.fit_transform(X)\n\n# Sequential split\nX_train, X_test = X_scaled[:800], X_scaled[800:]\ny_train, y_test = y[:800], y[800:]\n\nclf = RandomForestClassifier(random_state=42)\nclf.fit(X_train, y_train)\nprint('Test accuracy:', clf.score(X_test, y_test))\n```\n\nIdentify at least two potential issues in this script, explain why they affect performance, and show how to fix them.",
+            "suggested_reference_answer": "**Key Issues and Fixes:**\n1. **Sequential splitting instead of stratified random split:** Slicing data directly (`[:800]`) assumes data is randomly distributed, which can cause severe train/test distribution mismatch if the CSV is sorted by class or feature.\n   - *Fix:* Use `train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)`.\n2. **Data Leakage from Preprocessing:** Fitting `StandardScaler` on the entire dataset before splitting leaks test set statistics into the training set.\n   - *Fix:* Fit the scaler only on `X_train` and transform both `X_train` and `X_test` (or use a `Pipeline`).\n3. **Unaddressed Class Imbalance / Default Hyperparameters:** If classes are imbalanced, standard accuracy can be misleading, and default tree parameters may overfit.\n   - *Fix:* Set `class_weight='balanced'` in `RandomForestClassifier` or tune hyper-parameters via cross-validation.",
+            "summary": "The question presents a good machine learning debugging scenario, but it omits the code script it references and significantly underestimates the time needed for a candidate to write a complete code solution."
+        }
+    ],
+    "warnings": [
+        "LLM quality assessments are advisory and require independent verification for important technical claims."
+    ],
+    "processing_time_ms": 56906.18
+}

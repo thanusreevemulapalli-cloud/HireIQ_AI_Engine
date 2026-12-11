@@ -1,0 +1,102 @@
+
+# ==================================================
+# HIREIQ AI ENGINE - GIT IGNORE
+# ==================================================
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+credentials.json
+service-account*.json
+
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Python development caches
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Model weights and local model cache
+models/
+.cache/
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.bin
+*.ckpt
+
+# Logs
+logs/
+*.log
+
+# Candidate documents and sensitive data
+uploads/
+candidate_data/
+private_data/
+temp/
+tmp/
+
+# Generated AI outputs and benchmark reports
+*_output.json
+*_report.json
+*_benchmark.json
+
+# Preserve approved synthetic test fixtures
+!tests/fixtures/
+!tests/fixtures/*.json
+
+# Temporary development update scripts
+/update_*.py
+
+# Backup and temporary files
+*.bak
+*.tmp
+*.swp
+*.tests_tmp
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build and distribution
+build/
+dist/
+*.egg-info/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Additional generated reports and benchmark backups
+/*_report_*.json
+/*_output_*.json
+/*_baseline_*.json
+/*_benchmark_*.json
+
+# Preserve synthetic regression fixtures
+!tests/fixtures/*.json

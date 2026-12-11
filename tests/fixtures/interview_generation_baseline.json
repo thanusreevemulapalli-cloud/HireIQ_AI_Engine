@@ -1,0 +1,156 @@
+{
+    "success": true,
+    "status": "completed",
+    "approval_status": "pending_approval",
+    "total_questions": 2,
+    "expected_questions": 2,
+    "ai_question_count": 2,
+    "manual_question_count": 0,
+    "difficulty_distribution": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 0
+    },
+    "estimated_duration_minutes": 6,
+    "language": "en",
+    "generation_mode": "ai",
+    "questions": [
+        {
+            "question": "Explain what a Python dictionary is and demonstrate how to add, retrieve, and delete an item.",
+            "domain": "Python",
+            "difficulty": "easy",
+            "category": "technical",
+            "source": "ai",
+            "mandatory": false,
+            "target_skills": [
+                "Python"
+            ],
+            "reference_answer": "A Python dictionary is an unordered collection of key‑value pairs, where each key is unique and hashable. You can add an item by assigning a value to a new key, retrieve a value using the key (or the get() method), and delete an item with the del statement or pop(). For example:\n\n```python\n# Create a dictionary\nperson = {'name': 'Alice', 'age': 30}\n\n# Add an item\nperson['city'] = 'New York'\n\n# Retrieve an item\nprint(person['name'])          # Alice\nprint(person.get('age'))       # 30\n\n# Delete an item\ndel person['age']\n# or\ncity = person.pop('city')\n```",
+            "expected_keywords": [
+                "dictionary",
+                "key-value pairs",
+                "unordered",
+                "unique keys",
+                "add",
+                "retrieve",
+                "del",
+                "pop",
+                "get"
+            ],
+            "evaluation_criteria": [
+                "Correctly defines a dictionary as a key-value collection",
+                "Shows how to add an item",
+                "Shows how to retrieve an item",
+                "Shows how to delete an item",
+                "Uses appropriate syntax"
+            ],
+            "follow_up_questions": [],
+            "estimated_time_minutes": 2
+        },
+        {
+            "question": "You are given a Python script that loads a CSV dataset, preprocesses it using pandas, trains a scikit‑learn RandomForestClassifier, and saves the model with joblib. The script runs but the model accuracy on a held‑out test set is unexpectedly low (below 50%). Identify at least three potential issues in the code that could lead to this low performance, explain why they would affect the accuracy, and propose concrete fixes or improvements. Include a short code snippet that demonstrates your corrected approach.",
+            "domain": "Python",
+            "difficulty": "medium",
+            "category": "technical",
+            "source": "ai",
+            "mandatory": false,
+            "target_skills": [
+                "Python",
+                "Machine Learning"
+            ],
+            "reference_answer": "**Possible Issues and Fixes**\n1. **Data leakage from scaling before train‑test split** – If a `StandardScaler` (or similar) is fitted on the entire dataset before splitting, the scaler incorporates information from the test set, inflating the training data distribution and causing the model to overfit. *Fix*: split first, then fit the scaler only on the training data and transform both sets.\n2. **Class imbalance not handled** – If the target variable is heavily imbalanced, a RandomForest will default to predicting the majority class, yielding low accuracy on minority samples. *Fix*: apply resampling techniques (e.g., `SMOTE`, `RandomUnderSampler`) or set `class_weight='balanced'` in the classifier.\n3. **Hyperparameters not tuned** – Using default `n_estimators=100` and `max_depth=None` may lead to under‑fitting or over‑fitting for the specific dataset. *Fix*: perform a grid or random search with cross‑validation to find optimal `n_estimators`, `max_depth`, `min_samples_split`, etc.\n\n**Corrected Code Snippet**\n```python\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split, GridSearchCV\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.pipeline import Pipeline\nfrom imblearn.over_sampling import SMOTE\nfrom imblearn.pipeline import Pipeline as ImbPipeline\nimport joblib\n\n# Load data\nX = pd.read_csv('data.csv').drop('target', axis=1)\ny = pd.read_csv('data.csv')['target']\n\n# Train/test split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)\n\n# Pipeline with scaling and SMOTE\npipe = ImbPipeline([\n    ('scaler', StandardScaler()),\n    ('smote', SMOTE(random_state=42)),\n    ('clf', RandomForestClassifier(random_state=42))\n])\n\n# Hyperparameter tuning\nparam_grid = {\n    'clf__n_estimators': [100, 200, 300],\n    'clf__max_depth': [None, 10, 20],\n    'clf__min_samples_split': [2, 5]\n}\nsearch = GridSearchCV(pipe, param_grid, cv=5, scoring='accuracy')\nsearch.fit(X_train, y_train)\nprint('Best params:', search.best_params_)\nprint('Validation accuracy:', search.best_score_)\n\n# Evaluate on test set\nprint('Test accuracy:', search.score(X_test, y_test))\n\n# Save the model\njoblib.dump(search.best_estimator_, 'rf_model.joblib')\n```\n\nThis snippet ensures no data leakage, addresses class imbalance, and tunes key hyperparameters, which together should improve the test accuracy beyond 50%.",
+            "expected_keywords": [
+                "train_test_split",
+                "StandardScaler",
+                "fit_transform",
+                "transform",
+                "SMOTE",
+                "class_weight",
+                "RandomForestClassifier",
+                "n_estimators",
+                "max_depth",
+                "cross-validation",
+                "GridSearchCV",
+                "joblib",
+                "pipeline"
+            ],
+            "evaluation_criteria": [
+                "Identifies data leakage and explains its impact",
+                "Recognizes class imbalance and proposes a solution",
+                "Shows understanding of hyperparameter tuning",
+                "Provides a coherent, runnable code snippet",
+                "Demonstrates correct order of preprocessing steps",
+                "Uses appropriate libraries and functions"
+            ],
+            "follow_up_questions": [],
+            "estimated_time_minutes": 4
+        }
+    ],
+    "duplicate_analysis": {
+        "initial_summary": {
+            "exact_duplicate_count": 0,
+            "potential_duplicate_count": 0,
+            "high_overlap_count": 0
+        },
+        "final_report": {
+            "success": true,
+            "status": "completed",
+            "total_questions": 2,
+            "total_comparisons": 1,
+            "semantic_analysis_available": true,
+            "exact_duplicate_count": 0,
+            "potential_duplicate_count": 0,
+            "high_overlap_count": 0,
+            "related_count": 0,
+            "regeneration_required": false,
+            "regeneration_indices": [],
+            "review_required": false,
+            "matches": [],
+            "thresholds": {
+                "duplicate": 0.95,
+                "overlap": 0.85,
+                "related": 0.75
+            },
+            "processing_time_ms": 5342.66,
+            "warnings": []
+        }
+    },
+    "regeneration": {
+        "enabled": true,
+        "attempted_operations": 0,
+        "successful_regenerations": 0,
+        "history": []
+    },
+    "reference_answers": {
+        "initial_coverage": {
+            "total_questions": 2,
+            "questions_with_reference_answers": 2,
+            "questions_without_reference_answers": 0,
+            "coverage_percentage": 100.0
+        },
+        "final_coverage": {
+            "total_questions": 2,
+            "questions_with_reference_answers": 2,
+            "questions_without_reference_answers": 0,
+            "coverage_percentage": 100.0
+        }
+    },
+    "semantic_review_required": false,
+    "reference_review_required": false,
+    "recruiter_approval_required": true,
+    "providers_used": [
+        "groq"
+    ],
+    "generation_and_regeneration_tokens": 4973,
+    "total_tokens": null,
+    "stage_timings": {
+        "question_generation_ms": 3977.66,
+        "initial_duplicate_detection_ms": 5342.96,
+        "duplicate_regeneration_ms": 0.0,
+        "reference_enrichment_ms": 0.03,
+        "final_validation_ms": 0.03
+    },
+    "processing_time_ms": 9322.17,
+    "warnings": [],
+    "errors": []
+}
