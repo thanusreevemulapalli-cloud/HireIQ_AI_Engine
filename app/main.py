@@ -11,6 +11,8 @@ from app.core.health_monitor import health_monitor
 from app.core.embedding_service import embedding_service
 
 from app.routes.interview import router as interview_router
+from app.core.service_auth import require_service_api_key
+from fastapi import Depends
 
 
 # ==========================================================
@@ -119,6 +121,22 @@ def readiness_check():
         status_code=200 if ready else 503,
         content=response,
     )
+
+# ==========================================================
+# PROVIDER DIAGNOSTICS
+# ==========================================================
+
+@app.get(
+    "/api/v1/diagnostics",
+    tags=["System"],
+    dependencies=[Depends(require_service_api_key)],
+)
+def provider_diagnostics():
+
+    return {
+        "success": True,
+        **health_monitor.get_diagnostics(),
+    }
 
 
 # ==========================================================

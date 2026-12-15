@@ -1,4 +1,4 @@
-import time
+﻿import time
 from typing import Optional
 
 from pydantic import BaseModel
@@ -43,10 +43,11 @@ class FallbackManager:
 
         if settings.ENABLE_PROVIDER_FALLBACK:
 
-            for provider in self.providers:
+            secondary = (
+                "groq" if primary == "gemini" else "gemini"
+            )
 
-                if provider != primary:
-                    order.append(provider)
+            order.append(secondary)
 
         return order
 
@@ -75,43 +76,43 @@ class FallbackManager:
         )
 
         last_response = None
-
-        max_attempts = settings.MAX_RETRIES + 1
-        attempts = 0
+        max_attempts_per_provider = settings.MAX_RETRIES + 1
+        total_attempts = 0
 
         for index, provider_name in enumerate(provider_order):
 
             provider = self.providers[provider_name]
+            provider_attempts = 0
 
             if index > 0:
-
                 logger.warning(
                     "Fallback activated | provider=%s",
                     provider_name,
                 )
 
-            while attempts < max_attempts:
+            while provider_attempts < max_attempts_per_provider:
 
                 api_key = round_robin.get_next_key(
                     provider_name
                 )
 
                 if api_key is None:
-
                     logger.warning(
                         "No available credentials | provider=%s",
                         provider_name,
                     )
-
                     break
 
-                attempts += 1
+                provider_attempts += 1
+                total_attempts += 1
 
                 logger.info(
-                    "API request | provider=%s | key=%s | attempt=%s",
+                    "API request | provider=%s | key=%s | "
+                    "provider_attempt=%s | total_attempts=%s",
                     provider_name,
                     api_key.key_id,
-                    attempts,
+                    provider_attempts,
+                    total_attempts,
                 )
 
                 response = provider.generate(
@@ -125,14 +126,11 @@ class FallbackManager:
 
                 last_response = response
 
-                # Validate JSON and optional Pydantic schema
                 if response.success and json_mode:
 
-                    validation = (
-                        response_validator.validate_response(
-                            response,
-                            schema=schema,
-                        )
+                    validation = response_validator.validate_response(
+                        response,
+                        schema=schema,
                     )
 
                     if not validation.valid:
@@ -144,17 +142,13 @@ class FallbackManager:
 
                         response.success = False
                         response.content = None
-                        response.error = (
-                            "Response validation failed"
-                        )
+                        response.error = "Response validation failed"
 
                         key_manager.record_failure(api_key)
 
-                        # Try the next provider without
-                        # imposing a provider-wide cooldown
+                        # Do not retry malformed output with the same provider.
                         break
 
-                # Successful response
                 if response.success:
 
                     rate_limiter.handle_success(api_key)
@@ -166,13 +160,11 @@ class FallbackManager:
                     logger.info(
                         "AI request successful | provider=%s | "
                         "model=%s | key=%s | tokens=%s | "
-                        "provider_latency_ms=%.2f | "
                         "total_latency_ms=%.2f",
                         response.provider,
                         response.model,
                         api_key.key_id,
                         response.total_tokens,
-                        response.latency_ms,
                         total_latency,
                     )
 
@@ -200,57 +192,40 @@ class FallbackManager:
 
                     key_manager.record_failure(api_key)
 
-                # Authentication failure
                 if status_code == 401:
 
                     logger.warning(
                         "Credential disabled | key=%s",
                         api_key.key_id,
                     )
-
-                    # Reserve an attempt for the fallback provider
-                    if (
-                        index + 1 < len(provider_order)
-                        and attempts >= max_attempts - 1
-                    ):
-                        break
-
                     continue
 
-                # Temporary provider failure
                 if status_code in (
-                    408,
-                    429,
-                    500,
-                    502,
-                    503,
-                    504,
+                    408, 429, 500, 502, 503, 504
                 ):
 
                     logger.warning(
-                        "Temporary provider failure | "
+                        "Provider temporarily unavailable | "
                         "provider=%s | status=%s",
                         provider_name,
                         status_code,
                     )
 
+                    # Move to the fallback provider.
                     break
 
-                # Non-retryable or unknown failure
                 logger.error(
-                    "Request stopped | provider=%s | status=%s",
+                    "Non-retryable request failure | "
+                    "provider=%s | status=%s",
                     provider_name,
                     status_code,
                 )
 
                 return response
 
-            if attempts >= max_attempts:
-                break
-
         logger.error(
-            "AI generation failed | attempts=%s",
-            attempts,
+            "AI generation failed | total_attempts=%s",
+            total_attempts,
         )
 
         if last_response is not None:
@@ -271,12 +246,10 @@ class FallbackManager:
     def get_status(self) -> dict:
 
         return {
-            "fallback_enabled": (
-                settings.ENABLE_PROVIDER_FALLBACK
-            ),
+            "fallback_enabled": settings.ENABLE_PROVIDER_FALLBACK,
             "primary_provider": settings.PRIMARY_PROVIDER,
             "secondary_provider": settings.SECONDARY_PROVIDER,
-            "max_attempts": settings.MAX_RETRIES + 1,
+            "max_attempts_per_provider": settings.MAX_RETRIES + 1,
             "providers": {
                 name: provider.get_info()
                 for name, provider in self.providers.items()
@@ -285,5 +258,4 @@ class FallbackManager:
         }
 
 
-# Shared Fallback Manager instance
 fallback_manager = FallbackManager()

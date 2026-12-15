@@ -9,7 +9,6 @@ import hashlib
 import time
 
 import numpy as np
-from sentence_transformers import SentenceTransformer
 
 from app.config import settings, BASE_DIR
 from app.utils.logger import logger
@@ -141,7 +140,7 @@ class EmbeddingService:
     # MODEL LOADING
     # ======================================================
 
-    def load_model(self) -> SentenceTransformer:
+    def load_model(self):
 
         with self._lock:
 
@@ -158,6 +157,7 @@ class EmbeddingService:
             start_time = time.perf_counter()
 
             try:
+                from sentence_transformers import SentenceTransformer
 
                 self.cache_folder.mkdir(
                     parents=True,
@@ -242,7 +242,6 @@ class EmbeddingService:
         with self._lock:
 
             try:
-
                 cache = self._request_cache.get()
 
                 keys = [
@@ -635,3 +634,6 @@ class EmbeddingService:
 
 # Shared singleton instance
 embedding_service = EmbeddingService()
+
+
+
